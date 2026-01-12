@@ -1,70 +1,112 @@
 <div class="container">
-    <h2>Pace 🏃‍♂️</h2>
+    <div class="section-header">
+      <div class="icon-wrapper pace-icon">
+        <span>🏃‍♂️</span>
+      </div>
+      <h2 class="section-title">Pace Rechner</h2>
+      <p class="section-description">Berechne Pace, Zeit oder Distanz</p>
+    </div>
+
     <!-- Eingabe für Distanz -->
     <div class="form-group">
-      <label for="distance">Distanz (km):</label>
+      <label for="distance">Distanz (km)</label>
       <input
         type="number"
         id="distance"
         [(ngModel)]="distance"
         class="form-control"
-        placeholder="10"
+        placeholder="z.B. 10"
         (keyup.enter)="isFormValid() && calculate()"
+        step="0.01"
+        min="0"
       />
     </div>
 
     <!-- Eingabe für Zeit -->
     <div class="form-group">
-      <label for="time">Zeit:</label>
-      <input
-        type="text"
-        id="time"
-        [(ngModel)]="time"
-        class="form-control"
-        placeholder="HH:MM:SS oder MM:SS"
-        (input)="formatTimeInput($event)"
-        (keyup.enter)="isFormValid() && calculate()"
-        maxlength="8"
-      />
-      <div *ngIf="timeError" class="error">{{ timeError }}</div>
+      <label for="time">Zeit</label>
+      <div class="input-wrapper">
+        <input
+          type="text"
+          id="time"
+          [(ngModel)]="time"
+          class="form-control time-input"
+          [class.has-value]="time && time.length > 0"
+          [class.error]="timeError"
+          placeholder="50:00"
+          (input)="formatTimeInput($event)"
+          (keyup.enter)="isFormValid() && calculate()"
+          inputmode="numeric"
+          autocomplete="off"
+        />
+        <span class="input-format-hint">MM:SS oder HH:MM:SS</span>
+      </div>
+      <div *ngIf="timeError" class="error-message">
+        <span class="error-icon">⚠</span>
+        {{ timeError }}
+      </div>
     </div>
 
     <!-- Eingabe für Pace -->
     <div class="form-group">
-      <label for="pace">Pace (min/km):</label>
+      <label for="pace">Pace (min/km)</label>
       <div class="input-with-icon">
-        <input
-          type="text"
-          id="pace"
-          [(ngModel)]="pace"
-          class="form-control"
-          placeholder="MM:SS"
-          (input)="formatPaceInput($event)"
-          (keyup.enter)="isFormValid() && calculate()"
-          maxlength="5"
-        />
-        <button 
-          class="info-button" 
+        <div class="input-wrapper">
+          <input
+            type="text"
+            id="pace"
+            [(ngModel)]="pace"
+            class="form-control pace-input"
+            [class.has-value]="pace && pace.length > 0"
+            [class.error]="paceError"
+            placeholder="05:00"
+            (input)="formatPaceInput($event)"
+            (keyup.enter)="isFormValid() && calculate()"
+            inputmode="numeric"
+            autocomplete="off"
+          />
+          <span class="input-format-hint">MM:SS</span>
+        </div>
+        <button
+          class="info-button"
           [class.active]="pace && !paceError"
           (click)="togglePaceInfo()"
           type="button"
-          title="Zeige Vorhersagen">
-          ℹ️
+          [disabled]="!pace || paceError"
+          title="Zeige Vorhersagen für verschiedene Distanzen">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="16" x2="12" y2="12"></line>
+            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+          </svg>
         </button>
       </div>
-      <div *ngIf="paceError" class="error">{{ paceError }}</div>
+      <div *ngIf="paceError" class="error-message">
+        <span class="error-icon">⚠</span>
+        {{ paceError }}
+      </div>
     </div>
 
     <!-- Pace Info Modal -->
-    <app-pace-info-modal 
-      *ngIf="showPaceInfo" 
+    <app-pace-info-modal
+      *ngIf="showPaceInfo"
       [paceInSeconds]="getPaceInSeconds()"
-      (click)="closePaceInfo()"
+      (closeModal)="closePaceInfo()"
     ></app-pace-info-modal>
 
     <!-- Berechnungsbutton -->
     <div class="button-group">
-      <button (click)="calculate()" [disabled]="!isFormValid()" class="btn btn-primary">Berechne</button>
-      <button (click)="reset()" class="btn btn-secondary">Reset</button>
+      <button
+        (click)="calculate()"
+        [disabled]="!isFormValid()"
+        class="btn btn-primary">
+        Berechnen
+      </button>
+      <button
+        (click)="reset()"
+        class="btn btn-secondary"
+        type="button">
+        Zurücksetzen
+      </button>
     </div>
 </div>

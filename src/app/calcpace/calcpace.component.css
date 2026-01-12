@@ -1,7 +1,103 @@
-.error {
-    color: red;
+.section-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.icon-wrapper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    margin-bottom: 16px;
+    font-size: 2rem;
+}
+
+.pace-icon {
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+}
+
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 8px 0;
+}
+
+.section-description {
     font-size: 0.875rem;
-    margin-top: 5px;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.error-message {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--error-color);
+    font-size: 0.8125rem;
+    margin-top: 6px;
+    padding: 8px 12px;
+    background-color: #fef2f2;
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--error-color);
+}
+
+.error-icon {
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper input {
+    width: 100%;
+    font-family: 'SF Mono', 'Monaco', 'Consolas', 'Courier New', monospace;
+    font-size: 1.125rem;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+}
+
+.input-wrapper input.has-value {
+    color: var(--primary-color);
+}
+
+.input-wrapper input.error {
+    border-color: var(--error-color);
+    background-color: #fef2f2;
+}
+
+.input-format-hint {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    opacity: 0.5;
+    pointer-events: none;
+    font-weight: 500;
+    transition: opacity 0.2s ease;
+}
+
+.input-wrapper input:focus + .input-format-hint,
+.input-wrapper input.has-value + .input-format-hint {
+    opacity: 0;
+}
+
+/* When inside input-with-icon (pace field), adjust position to avoid overlap with info button */
+.input-with-icon .input-format-hint {
+    right: 48px;
+}
+
+.time-input,
+.pace-input {
+    text-align: center;
+    padding-left: 16px;
+    padding-right: 16px;
 }
 
 .input-with-icon {
@@ -10,26 +106,45 @@
     align-items: center;
 }
 
-.input-with-icon input {
+.input-with-icon .input-wrapper {
     flex: 1;
+}
+
+.input-with-icon .input-wrapper input {
+    padding-right: 48px;
 }
 
 .info-button {
     position: absolute;
-    right: 8px;
-    background: none;
+    right: 4px;
+    background: transparent;
     border: none;
     cursor: pointer;
-    padding: 4px 8px;
-    font-size: 1.2rem;
-    opacity: 0.5;
-    transition: opacity 0.2s;
+    padding: 8px;
+    color: var(--text-secondary);
+    transition: var(--transition);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.info-button:hover:not(:disabled) {
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+    transform: scale(1.05);
 }
 
 .info-button.active {
-    opacity: 1;
+    color: var(--primary-color);
 }
 
-.info-button:hover.active {
-    transform: scale(1.1);
+.info-button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.info-button svg {
+    display: block;
 }
