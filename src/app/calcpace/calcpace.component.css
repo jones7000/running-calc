@@ -49,14 +49,68 @@
     flex-shrink: 0;
 }
 
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper input {
+    width: 100%;
+    font-family: 'SF Mono', 'Monaco', 'Consolas', 'Courier New', monospace;
+    font-size: 1.125rem;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+}
+
+.input-wrapper input.has-value {
+    color: var(--primary-color);
+}
+
+.input-wrapper input.error {
+    border-color: var(--error-color);
+    background-color: #fef2f2;
+}
+
+.input-format-hint {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    opacity: 0.5;
+    pointer-events: none;
+    font-weight: 500;
+    transition: opacity 0.2s ease;
+}
+
+.input-wrapper input:focus + .input-format-hint,
+.input-wrapper input.has-value + .input-format-hint {
+    opacity: 0;
+}
+
+/* When inside input-with-icon (pace field), adjust position to avoid overlap with info button */
+.input-with-icon .input-format-hint {
+    right: 48px;
+}
+
+.time-input,
+.pace-input {
+    text-align: center;
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
 .input-with-icon {
     position: relative;
     display: flex;
     align-items: center;
 }
 
-.input-with-icon input {
+.input-with-icon .input-wrapper {
     flex: 1;
+}
+
+.input-with-icon .input-wrapper input {
     padding-right: 48px;
 }
 

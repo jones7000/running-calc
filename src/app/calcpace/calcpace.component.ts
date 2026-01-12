@@ -20,51 +20,81 @@ export class CalcpaceComponent {
   paceError: string | null = null;
 
   formatTimeInput(event: any): void {
+    const input = event.target;
+    const cursorPosition = input.selectionStart;
+
     // Remove any non-digit characters from input
     let value = event.target.value.replace(/\D/g, '');
-    
+
     // Strictly limit to 6 digits (HHMMSS)
     if (value.length > 6) {
       value = value.slice(0, 6);
     }
-    
+
+    let formattedValue = '';
+    let newCursorPosition = cursorPosition;
+
     // Format based on length
-    if (value.length >= 4) {
-      // Format as HH:MM:SS
-      const hours = value.slice(0, 2);
-      const minutes = value.slice(2, 4);
-      const seconds = value.slice(4);
-      this.time = `${hours}:${minutes}${seconds.length ? ':' + seconds : ''}`;
-    } else if (value.length >= 2) {
-      // Format as MM:SS
-      const minutes = value.slice(0, 2);
-      const seconds = value.slice(2);
-      this.time = `${minutes}${seconds.length ? ':' + seconds : ''}`;
+    if (value.length === 0) {
+      formattedValue = '';
+    } else if (value.length <= 2) {
+      // Just show digits: 1, 12
+      formattedValue = value;
+    } else if (value.length <= 4) {
+      // Format as MM:SS: 12:3, 12:34
+      formattedValue = value.slice(0, 2) + ':' + value.slice(2);
     } else {
-      this.time = value;
+      // Format as HH:MM:SS: 01:23:4, 01:23:45
+      formattedValue = value.slice(0, 2) + ':' + value.slice(2, 4) + ':' + value.slice(4);
     }
-    
+
+    this.time = formattedValue;
+
+    // Restore cursor position after formatting
+    setTimeout(() => {
+      if (formattedValue.length > cursorPosition) {
+        input.setSelectionRange(newCursorPosition, newCursorPosition);
+      }
+    }, 0);
+
     this.validateTime();
   }
 
   formatPaceInput(event: any): void {
+    const input = event.target;
+    const cursorPosition = input.selectionStart;
+
     // Remove any non-digit characters from input
     let value = event.target.value.replace(/\D/g, '');
-    
+
     // Strictly limit to 4 digits (MMSS)
     if (value.length > 4) {
       value = value.slice(0, 4);
     }
-    
+
+    let formattedValue = '';
+    let newCursorPosition = cursorPosition;
+
     // Format as MM:SS
-    if (value.length >= 2) {
-      const minutes = value.slice(0, 2);
-      const seconds = value.slice(2);
-      this.pace = `${minutes}${seconds.length ? ':' + seconds : ''}`;
+    if (value.length === 0) {
+      formattedValue = '';
+    } else if (value.length <= 2) {
+      // Just show digits: 5, 05
+      formattedValue = value;
     } else {
-      this.pace = value;
+      // Format as MM:SS: 05:3, 05:30
+      formattedValue = value.slice(0, 2) + ':' + value.slice(2);
     }
-    
+
+    this.pace = formattedValue;
+
+    // Restore cursor position after formatting
+    setTimeout(() => {
+      if (formattedValue.length > cursorPosition) {
+        input.setSelectionRange(newCursorPosition, newCursorPosition);
+      }
+    }, 0);
+
     this.validatePace();
   }
 
@@ -132,20 +162,76 @@ export class CalcpaceComponent {
   }
 
   validatePace(): void {
-    const paceRegex = /^\d{2}:\d{2}$/;
-    if (this.pace && !paceRegex.test(this.pace)) {
-      this.paceError = 'Pace muss im Format MM:SS sein';
-    } else {
+    if (!this.pace || this.pace.length === 0) {
       this.paceError = null;
+      return;
+    }
+
+    const paceRegex = /^\d{1,2}(:\d{0,2})?$/;
+    const completePaceRegex = /^\d{2}:\d{2}$/;
+
+    if (!paceRegex.test(this.pace)) {
+      this.paceError = 'Ungültiges Format. Verwende MM:SS';
+    } else if (this.pace.length > 0 && !completePaceRegex.test(this.pace)) {
+      this.paceError = 'Gib Minuten und Sekunden ein (MM:SS)';
+    } else {
+      // Validate that seconds are valid (00-59)
+      const parts = this.pace.split(':');
+      if (parts.length === 2) {
+        const seconds = parseInt(parts[1], 10);
+        if (seconds > 59) {
+          this.paceError = 'Sekunden müssen zwischen 00 und 59 liegen';
+        } else {
+          this.paceError = null;
+        }
+      } else {
+        this.paceError = null;
+      }
     }
   }
 
   validateTime(): void {
-    const timeRegex = /^(\d{2}:\d{2}:\d{2}|\d{2}:\d{2})$/;
-    if (this.time && !timeRegex.test(this.time)) {
-      this.timeError = 'Zeit muss im Format HH:MM:SS oder MM:SS sein';
-    } else {
+    if (!this.time || this.time.length === 0) {
       this.timeError = null;
+      return;
+    }
+
+    const timeRegex = /^\d{1,2}(:\d{0,2})?(:\d{0,2})?$/;
+    const completeTimeRegex = /^(\d{2}:\d{2}:\d{2}|\d{2}:\d{2})$/;
+
+    if (!timeRegex.test(this.time)) {
+      this.timeError = 'Ungültiges Format. Verwende MM:SS oder HH:MM:SS';
+    } else if (this.time.length > 0 && !completeTimeRegex.test(this.time)) {
+      this.timeError = 'Vervollständige die Eingabe (MM:SS oder HH:MM:SS)';
+    } else {
+      // Validate that minutes and seconds are valid
+      const parts = this.time.split(':');
+      let isValid = true;
+      let errorMsg = '';
+
+      if (parts.length === 2) {
+        // MM:SS format
+        const minutes = parseInt(parts[0], 10);
+        const seconds = parseInt(parts[1], 10);
+        if (seconds > 59) {
+          isValid = false;
+          errorMsg = 'Sekunden müssen zwischen 00 und 59 liegen';
+        }
+      } else if (parts.length === 3) {
+        // HH:MM:SS format
+        const hours = parseInt(parts[0], 10);
+        const minutes = parseInt(parts[1], 10);
+        const seconds = parseInt(parts[2], 10);
+        if (minutes > 59) {
+          isValid = false;
+          errorMsg = 'Minuten müssen zwischen 00 und 59 liegen';
+        } else if (seconds > 59) {
+          isValid = false;
+          errorMsg = 'Sekunden müssen zwischen 00 und 59 liegen';
+        }
+      }
+
+      this.timeError = isValid ? null : errorMsg;
     }
   }
 

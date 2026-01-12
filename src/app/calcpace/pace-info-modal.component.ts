@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -6,11 +6,11 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   imports: [CommonModule],
   template: `
-    <div class="modal-backdrop" (click)="close()">
+    <div class="modal-backdrop" (click)="onClose()">
       <div class="modal-content" (click)="$event.stopPropagation()">
         <div class="modal-header">
           <h3>Vorhersage Laufzeiten</h3>
-          <button class="close-button" (click)="close()">×</button>
+          <button class="close-button" (click)="onClose()" type="button">×</button>
         </div>
         <div class="modal-body">
           <table>
@@ -202,9 +202,10 @@ import { CommonModule } from '@angular/common';
 })
 export class PaceInfoModalComponent {
   @Input() paceInSeconds: number = 0;
+  @Output() closeModal = new EventEmitter<void>();
 
-  close() {
-    // This will be implemented in the parent component
+  onClose() {
+    this.closeModal.emit();
   }
 
   calculateTime(distance: number): string {

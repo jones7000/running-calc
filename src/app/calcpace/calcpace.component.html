@@ -25,16 +25,22 @@
     <!-- Eingabe für Zeit -->
     <div class="form-group">
       <label for="time">Zeit</label>
-      <input
-        type="text"
-        id="time"
-        [(ngModel)]="time"
-        class="form-control"
-        placeholder="HH:MM:SS oder MM:SS"
-        (input)="formatTimeInput($event)"
-        (keyup.enter)="isFormValid() && calculate()"
-        maxlength="8"
-      />
+      <div class="input-wrapper">
+        <input
+          type="text"
+          id="time"
+          [(ngModel)]="time"
+          class="form-control time-input"
+          [class.has-value]="time && time.length > 0"
+          [class.error]="timeError"
+          placeholder="50:00"
+          (input)="formatTimeInput($event)"
+          (keyup.enter)="isFormValid() && calculate()"
+          inputmode="numeric"
+          autocomplete="off"
+        />
+        <span class="input-format-hint">MM:SS oder HH:MM:SS</span>
+      </div>
       <div *ngIf="timeError" class="error-message">
         <span class="error-icon">⚠</span>
         {{ timeError }}
@@ -45,16 +51,22 @@
     <div class="form-group">
       <label for="pace">Pace (min/km)</label>
       <div class="input-with-icon">
-        <input
-          type="text"
-          id="pace"
-          [(ngModel)]="pace"
-          class="form-control"
-          placeholder="MM:SS"
-          (input)="formatPaceInput($event)"
-          (keyup.enter)="isFormValid() && calculate()"
-          maxlength="5"
-        />
+        <div class="input-wrapper">
+          <input
+            type="text"
+            id="pace"
+            [(ngModel)]="pace"
+            class="form-control pace-input"
+            [class.has-value]="pace && pace.length > 0"
+            [class.error]="paceError"
+            placeholder="05:00"
+            (input)="formatPaceInput($event)"
+            (keyup.enter)="isFormValid() && calculate()"
+            inputmode="numeric"
+            autocomplete="off"
+          />
+          <span class="input-format-hint">MM:SS</span>
+        </div>
         <button
           class="info-button"
           [class.active]="pace && !paceError"
@@ -79,7 +91,7 @@
     <app-pace-info-modal
       *ngIf="showPaceInfo"
       [paceInSeconds]="getPaceInSeconds()"
-      (click)="closePaceInfo()"
+      (closeModal)="closePaceInfo()"
     ></app-pace-info-modal>
 
     <!-- Berechnungsbutton -->
