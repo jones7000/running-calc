@@ -76,5 +76,16 @@ export class CalcheartrateComponent {
   validateHFMax(): boolean {
     return this.hfMax != null && this.hfMax >= 1 && this.hfMax <= 220;
   }
-  
+
+  getZoneColor(index: number): string {
+    const colors = [
+      '#10b981', // Green (easy)
+      '#3b82f6', // Blue (moderate)
+      '#f59e0b', // Orange (tempo)
+      '#ef4444', // Red (hard)
+      '#dc2626', // Dark red (max effort)
+    ];
+    return colors[index] || '#64748b';
+  }
+
 }

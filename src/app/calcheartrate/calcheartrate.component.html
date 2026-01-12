@@ -1,40 +1,61 @@
 <div class="container">
-  <h2>Herzfrequenz ❤️</h2>
+  <div class="section-header">
+    <div class="icon-wrapper heart-icon">
+      <span>❤️</span>
+    </div>
+    <h2 class="section-title">Herzfrequenz-Rechner</h2>
+    <p class="section-description">Berechne deine Trainingszonen</p>
+  </div>
+
   <div class="form-group">
-    <label for="hfMax">HFmax (bpm):</label>
+    <label for="hfMax">Maximale Herzfrequenz (bpm)</label>
     <input
       type="number"
       id="hfMax"
       [(ngModel)]="hfMax"
       class="form-control"
-      placeholder="190"
+      placeholder="z.B. 190"
       [min]="1"
       [max]="220"
+      (keyup.enter)="validateHFMax() && calculateZones()"
     />
+    <div class="input-hint">Wert zwischen 1 und 220 bpm</div>
   </div>
+
   <div class="form-group">
-  <label for="method">Methode:</label>
+    <label for="method">Berechnungsmethode</label>
     <select id="method" name="Berechnung" (change)="onMethodChange($event)">
-      <option value="zones">Zones</option>
-      <option value="runnersworld">Runners World</option>
+      <option value="zones">5 Zonen (Standard)</option>
+      <option value="runnersworld">4 Zonen (Runners World)</option>
     </select>
   </div>
-  <button (click)="calculateZones()" [disabled]="!validateHFMax()" class="btn btn-primary">Berechne</button>
-  
-  <table class="table table-bordered">
-    <thead>
-      <tr>
-        <th>Zone</th>
-        <th>Prozent</th>
-        <th>Bereich</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let zone of zones">
-        <td>{{ zone.name }}</td>
-        <td>{{ zone.percentage }}</td>
-        <td>{{ zone.range || '' }}</td>
-      </tr>
-    </tbody>
-  </table>
+
+  <button
+    (click)="calculateZones()"
+    [disabled]="!validateHFMax()"
+    class="btn btn-primary calculate-btn">
+    Zonen berechnen
+  </button>
+
+  <div *ngIf="zones.length > 0 && zones[0].range" class="results-section">
+    <div class="results-header">
+      <h3>Deine Trainingszonen</h3>
+    </div>
+
+    <div class="zones-table">
+      <div class="zone-row zone-header">
+        <div class="zone-cell">Zone</div>
+        <div class="zone-cell">Prozent</div>
+        <div class="zone-cell">Bereich</div>
+      </div>
+      <div class="zone-row" *ngFor="let zone of zones; let i = index" [attr.data-zone]="i">
+        <div class="zone-cell zone-name">
+          <span class="zone-indicator" [style.background-color]="getZoneColor(i)"></span>
+          {{ zone.name }}
+        </div>
+        <div class="zone-cell zone-percentage">{{ zone.percentage }}</div>
+        <div class="zone-cell zone-range">{{ zone.range || '' }}</div>
+      </div>
+    </div>
+  </div>
 </div>

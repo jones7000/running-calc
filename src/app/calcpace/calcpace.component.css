@@ -1,7 +1,52 @@
-.error {
-    color: red;
+.section-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.icon-wrapper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    margin-bottom: 16px;
+    font-size: 2rem;
+}
+
+.pace-icon {
+    background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+}
+
+.section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 8px 0;
+}
+
+.section-description {
     font-size: 0.875rem;
-    margin-top: 5px;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.error-message {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--error-color);
+    font-size: 0.8125rem;
+    margin-top: 6px;
+    padding: 8px 12px;
+    background-color: #fef2f2;
+    border-radius: var(--radius-sm);
+    border-left: 3px solid var(--error-color);
+}
+
+.error-icon {
+    font-size: 1rem;
+    flex-shrink: 0;
 }
 
 .input-with-icon {
@@ -12,24 +57,40 @@
 
 .input-with-icon input {
     flex: 1;
+    padding-right: 48px;
 }
 
 .info-button {
     position: absolute;
-    right: 8px;
-    background: none;
+    right: 4px;
+    background: transparent;
     border: none;
     cursor: pointer;
-    padding: 4px 8px;
-    font-size: 1.2rem;
-    opacity: 0.5;
-    transition: opacity 0.2s;
+    padding: 8px;
+    color: var(--text-secondary);
+    transition: var(--transition);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.info-button:hover:not(:disabled) {
+    background-color: var(--primary-light);
+    color: var(--primary-color);
+    transform: scale(1.05);
 }
 
 .info-button.active {
-    opacity: 1;
+    color: var(--primary-color);
 }
 
-.info-button:hover.active {
-    transform: scale(1.1);
+.info-button:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.info-button svg {
+    display: block;
 }

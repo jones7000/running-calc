@@ -1,39 +1,152 @@
+.section-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.icon-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  margin-bottom: 16px;
+  font-size: 2rem;
+}
+
+.heart-icon {
+  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 8px 0;
+}
+
+.section-description {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
 .form-group {
-    margin-bottom: 20px;
+  margin-bottom: 20px;
+}
+
+.input-hint {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  margin-top: 6px;
+  padding-left: 4px;
+}
+
+.calculate-btn {
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.results-section {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 2px solid var(--border-color);
+}
+
+.results-header {
+  margin-bottom: 16px;
+}
+
+.results-header h3 {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.zones-table {
+  background: var(--surface);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-color);
+}
+
+.zone-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr;
+  gap: 12px;
+  padding: 14px 16px;
+  transition: background-color 0.15s ease;
+}
+
+.zone-header {
+  background-color: var(--background);
+  font-weight: 700;
+  font-size: 0.8125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  color: var(--text-secondary);
+  border-bottom: 2px solid var(--border-color);
+  padding: 12px 16px;
+}
+
+.zone-row:not(.zone-header) {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.zone-row:not(.zone-header):last-child {
+  border-bottom: none;
+}
+
+.zone-row:not(.zone-header):hover {
+  background-color: var(--background);
+}
+
+.zone-cell {
+  display: flex;
+  align-items: center;
+  text-align: left;
+}
+
+.zone-name {
+  font-weight: 600;
+  color: var(--text-primary);
+  gap: 10px;
+}
+
+.zone-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.zone-percentage {
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+}
+
+.zone-range {
+  font-weight: 600;
+  color: var(--primary-color);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 640px) {
+  .zone-row {
+    grid-template-columns: 1.5fr 1fr 1.5fr;
+    gap: 8px;
+    padding: 12px;
+    font-size: 0.875rem;
   }
-  
-/* Tabelle für Heart Rate */
-.table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
+
+  .zone-header {
+    padding: 10px 12px;
   }
-  
-  .table th, .table td {
-    text-align: center;
-    padding: 8px 12px; /* Kleiner Abstand zwischen Zelleninhalten */
+
+  .zone-indicator {
+    width: 10px;
+    height: 10px;
   }
-  
-  .table thead th {
-    border-bottom: 2px solid #ddd; /* Horizontaler Trennstrich unter der Kopfzeile */
-  }
-  
-  .table tbody tr {
-    border-bottom: 1px solid #f0f0f0; /* Horizontaler Trennstrich zwischen Zeilen */
-  }
-  
-  .table tbody tr:last-child {
-    border-bottom: none; /* Kein Trennstrich nach der letzten Zeile */
-  }
-  
-  .table th {
-    background-color: #f8f9fa; /* Dezenter Hintergrund für Kopfzeile */
-  }
-  
-  .table td {
-    background-color: #ffffff; /* Weißer Hintergrund für Zellen */
-  }
-  
-  .table tbody td:first-child { 
-    text-align: left; /* Linksbündige Ausrichtung für die erste Spalte */
-  }
+}
